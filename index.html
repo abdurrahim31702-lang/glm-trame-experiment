@@ -25,7 +25,7 @@
   <a class="logo" href="#top">TRAME<sup>®</sup></a>
   <nav aria-label="Primary">
     <a href="#anatomy">Anatomy</a><a href="#manifesto">Manifesto</a><a href="#commissions">Commissions</a>
-    <a href="#release">Release</a><a href="#commission">Commission</a>
+    <a href="#release">Release</a><a href="#retention">Retention</a><a href="#commission">Commission</a>
   </nav>
   <a class="pill magnetic" href="#commission">Begin a commission ↗</a>
 </header>
@@ -187,6 +187,66 @@
         <button type="button" class="btn magnetic" id="reserveBtn">Reserve Nº — M</button>
         <p class="form-note" id="reserveNote">Experimental concept — reserving sends nothing and charges nothing.</p>
       </aside>
+    </div>
+  </section>
+
+
+  <!-- 05B CUSTOMER RETENTION AUTOMATION EXPERIMENT -->
+  <section class="panel retention" id="retention" data-chapter="06 / Retention">
+    <p class="eyebrow reveal">Retention automation — experiment dashboard</p>
+    <div class="ret-head reveal">
+      <div><h2>The thread keeps<br><em>coming back.</em></h2>
+      <p class="lede">A demo customer-retention system: five lifecycle flows, WhatsApp + email templates, consent controls and a timeline simulator. Demo only — nothing is sent or stored.</p></div>
+      <div class="consent-card" aria-label="Consent controls demo">
+        <span class="release-tag">Consent centre · demo</span>
+        <label class="switch-row"><span>WhatsApp opt-in</span><input type="checkbox" id="optWhats" checked><i></i></label>
+        <label class="switch-row"><span>Email opt-in</span><input type="checkbox" id="optEmail" checked><i></i></label>
+        <button type="button" class="btn ghost" id="optOutBtn">Opt out of all</button>
+        <p class="form-note" id="consentNote">Opted in · demo state only, not saved.</p>
+      </div>
+    </div>
+
+    <div class="metrics reveal" aria-label="Demo metrics">
+      <div><b id="mRecovered">18%</b><span>abandoned recovered · demo</span></div>
+      <div><b>42%</b><span>welcome open rate · demo</span></div>
+      <div><b>4.9★</b><span>review average · demo</span></div>
+      <div><b>31%</b><span>repeat purchase · demo</span></div>
+      <div><b>12%</b><span>win-back return · demo</span></div>
+    </div>
+
+    <div class="ret-grid reveal">
+      <div class="flow-list" role="tablist" aria-label="Retention flows">
+        <button type="button" class="flow is-active" data-flow="abandoned" role="tab" aria-selected="true"><span>01</span><b>Abandoned enquiry</b><small>Trigger: started, not finished · +2h / +24h</small></button>
+        <button type="button" class="flow" data-flow="welcome" role="tab" aria-selected="false"><span>02</span><b>Welcome</b><small>Trigger: first enquiry / order · Day 0–3</small></button>
+        <button type="button" class="flow" data-flow="review" role="tab" aria-selected="false"><span>03</span><b>Review request</b><small>Trigger: delivered · Day +3</small></button>
+        <button type="button" class="flow" data-flow="repeat" role="tab" aria-selected="false"><span>04</span><b>Repeat purchase</b><small>Trigger: care cycle · Day +45</small></button>
+        <button type="button" class="flow" data-flow="winback" role="tab" aria-selected="false"><span>05</span><b>Win-back</b><small>Trigger: inactive 90 days</small></button>
+      </div>
+
+      <div class="ret-stage">
+        <div class="channel-toggle" role="group" aria-label="Template channel">
+          <button type="button" class="chan is-active" data-chan="whatsapp">WhatsApp</button>
+          <button type="button" class="chan" data-chan="email">Email</button>
+          <span id="flowStatus">Flow active · demo</span>
+        </div>
+        <article class="template-card" aria-live="polite">
+          <span class="release-tag" id="tplMeta">WhatsApp template · abandoned enquiry</span>
+          <h3 id="tplTitle">Still thinking it over?</h3>
+          <p id="tplBody"></p>
+          <div class="tpl-actions"><span id="tplCta"></span><small>Reply STOP to opt out</small></div>
+        </article>
+
+        <div class="simulator">
+          <div class="sim-head"><b>Timeline simulator</b><span id="simDay">Day 0</span></div>
+          <input type="range" id="simRange" min="0" max="90" value="0" step="1" aria-label="Simulate days">
+          <div class="sim-events" id="simEvents"></div>
+          <div class="sim-btns">
+            <button type="button" class="btn" id="simPlay">▶ Simulate 90 days</button>
+            <button type="button" class="btn ghost" id="simReset">Reset</button>
+          </div>
+          <p class="form-note">Simulator only — messages appear here, never sent. Production needs consent records, provider APIs (WhatsApp Business / email), CRM + opt-out handling.</p>
+        </div>
+      </div>
     </div>
   </section>
 

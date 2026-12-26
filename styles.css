@@ -305,3 +305,44 @@ footer a{color:var(--brass);text-decoration:none}
   .exploded{position:relative;right:auto;top:auto;transform:none;margin:3rem auto}
   .thread-rail{display:none}
 }
+
+/* retention automation experiment */
+.retention{min-height:auto}
+.ret-head{display:grid;grid-template-columns:1.3fr .7fr;gap:3rem;align-items:start}
+.consent-card,.template-card,.simulator{background:linear-gradient(160deg,rgba(239,233,221,.09),rgba(239,233,221,.02));border:1px solid rgba(176,141,87,.45);border-radius:20px;padding:1.6rem;backdrop-filter:blur(12px)}
+.switch-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 0;border-bottom:1px dashed rgba(239,233,221,.18);cursor:pointer}
+.switch-row input{position:absolute;opacity:0}
+.switch-row i{width:48px;height:26px;border-radius:99px;border:1px solid rgba(239,233,221,.4);position:relative;flex:none;transition:.25s}
+.switch-row i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--silk-dim);transition:.25s}
+.switch-row input:checked+i{background:rgba(176,141,87,.35);border-color:var(--brass)}
+.switch-row input:checked+i::after{left:25px;background:var(--brass)}
+.switch-row input:focus-visible+i{outline:2px solid var(--brass);outline-offset:3px}
+.consent-card .btn{margin-top:1rem;width:100%}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin:2.5rem 0}
+.metrics div{border:1px solid rgba(239,233,221,.16);border-radius:16px;padding:1.2rem;background:rgba(239,233,221,.04)}
+.metrics b{font-family:var(--serif);font-size:2rem;font-weight:400;color:var(--brass);display:block}
+.metrics span{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--silk-dim)}
+.ret-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:1.5rem;align-items:start}
+.flow-list{display:grid;gap:.7rem}
+.flow{text-align:left;cursor:pointer;background:rgba(239,233,221,.04);color:var(--silk);border:1px solid rgba(239,233,221,.16);border-radius:16px;padding:1rem 1.2rem;display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;transition:.25s;font-family:var(--sans)}
+.flow span{font-family:var(--mono);color:var(--brass);grid-row:span 2}
+.flow b{font-family:var(--serif);font-weight:400;font-size:1.25rem}
+.flow small{color:var(--silk-dim)}
+.flow:hover,.flow.is-active{border-color:var(--brass);background:rgba(176,141,87,.12);transform:translateX(6px)}
+.ret-stage{display:grid;gap:1rem}
+.channel-toggle{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.chan{cursor:pointer;background:transparent;color:var(--silk);border:1px solid rgba(239,233,221,.35);border-radius:99px;padding:.6rem 1.1rem;font:600 .88rem var(--sans)}
+.chan.is-active{background:var(--silk);color:var(--loom)}
+#flowStatus{margin-left:auto;font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.template-card h3{font-family:var(--serif);font-weight:400;font-size:1.9rem;margin:.6rem 0}
+.template-card p{color:var(--silk-dim);white-space:pre-line}
+.tpl-actions{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.2rem;border-top:1px dashed rgba(239,233,221,.2);padding-top:1rem}
+.tpl-actions span{color:var(--brass);font-weight:600}.tpl-actions small{color:var(--silk-dim)}
+.sim-head{display:flex;justify-content:space-between;font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;color:var(--brass)}
+.simulator input[type=range]{width:100%;accent-color:var(--brass);margin:1rem 0}
+.sim-events{display:grid;gap:.5rem;min-height:3rem}
+.sim-events div{border-left:2px solid var(--brass);padding:.45rem .8rem;background:rgba(239,233,221,.05);border-radius:0 10px 10px 0;color:var(--silk-dim)}
+.sim-events b{color:var(--silk)}
+.sim-btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+@media(max-width:900px){.ret-head,.ret-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.flow:hover,.flow.is-active{transform:none}}
+@media(prefers-reduced-motion:reduce){.flow{transition:none}}

@@ -228,4 +228,80 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
+  /* ---- retention automation experiment: demo only, no sending/storage ---- */
+  var flows={
+    abandoned:{title:"Still thinking it over?",cta:"Continue my enquiry →",
+      whatsapp:"Hi {{name}} 👋 You started an enquiry for {{piece}} but didn't finish.\nShall I hold your slot for 24 hours? Reply YES and I'll continue from where you left off.",
+      email:"Subject: Your {{piece}} enquiry is saved\n\nHi {{name}},\nYou left your enquiry unfinished — no pressure. Your details are saved for 24 hours. Continue in one tap, or reply and we'll help personally."},
+    welcome:{title:"Welcome to the atelier",cta:"See how it works →",
+      whatsapp:"Welcome, {{name}} ✨ Your commission journey: 1) consultation 2) cloth & measurements 3) fittings 4) wax-sealed delivery.\nQuestions anytime — just reply here.",
+      email:"Subject: Welcome, {{name}} — what happens next\n\nHi {{name}},\nThank you for trusting us. Inside: your timeline, care guide and a direct line to the atelier."},
+    review:{title:"How does it feel?",cta:"Leave a review ★",
+      whatsapp:"Hi {{name}}, your {{piece}} should be home by now. How does it feel?\nA 30-second review helps our small atelier enormously: {{review_link}}",
+      email:"Subject: {{name}}, how is your {{piece}}?\n\nHi {{name}},\nWe hope it fits like a second skin. Share your experience — photos welcome."},
+    repeat:{title:"Time for a second thread?",cta:"Book a fitting →",
+      whatsapp:"Hi {{name}} 🧵 45 days with your {{piece}} — complimentary press & care check this week.\nAnd early access: our next release opens to past clients first.",
+      email:"Subject: Past-client early access, {{name}}\n\nHi {{name}},\nCare check, repair window and first look at Release Nº 02 — before public opening."},
+    winback:{title:"We kept your measurements",cta:"Come back →",
+      whatsapp:"Hi {{name}}, it's been a while. Your measurements are still on file, so your next piece starts halfway done.\nReturn gift: priority atelier slot this month.",
+      email:"Subject: We miss you, {{name}} — your pattern is saved\n\nHi {{name}},\nNo need to start over. Come back for a fitting and we'll pick up the thread."}
+  };
+  var curFlow="abandoned", curChan="whatsapp";
+  var tplMeta=document.getElementById("tplMeta"),tplTitle=document.getElementById("tplTitle"),
+      tplBody=document.getElementById("tplBody"),tplCta=document.getElementById("tplCta"),
+      flowStatus=document.getElementById("flowStatus");
+  var optW=document.getElementById("optWhats"),optE=document.getElementById("optEmail"),
+      consentNote=document.getElementById("consentNote");
+  function consentOK(){return curChan==="whatsapp"?(optW&&optW.checked):(optE&&optE.checked);}
+  function renderTpl(){
+    if(!tplBody)return;
+    var f=flows[curFlow];
+    tplMeta.textContent=(curChan==="whatsapp"?"WhatsApp":"Email")+" template · "+curFlow;
+    tplTitle.textContent=f.title; tplBody.textContent=f[curChan]; tplCta.textContent=f.cta;
+    var ok=consentOK();
+    flowStatus.textContent=ok?"Flow active · demo":"Paused — no "+curChan+" consent";
+    flowStatus.style.color=ok?"":"#c9c0ae";
+    if(consentNote)consentNote.textContent="WhatsApp "+(optW.checked?"opted in":"opted out")+" · Email "+(optE.checked?"opted in":"opted out")+" · demo state only, not saved.";
+  }
+  document.querySelectorAll(".flow").forEach(function(b){b.addEventListener("click",function(){
+    document.querySelectorAll(".flow").forEach(function(x){x.classList.remove("is-active");x.setAttribute("aria-selected","false");});
+    b.classList.add("is-active");b.setAttribute("aria-selected","true");curFlow=b.getAttribute("data-flow");renderTpl();
+  });});
+  document.querySelectorAll(".chan").forEach(function(b){b.addEventListener("click",function(){
+    document.querySelectorAll(".chan").forEach(function(x){x.classList.remove("is-active");});
+    b.classList.add("is-active");curChan=b.getAttribute("data-chan");renderTpl();
+  });});
+  [optW,optE].forEach(function(el){if(el)el.addEventListener("change",renderTpl);});
+  var optOut=document.getElementById("optOutBtn");
+  if(optOut)optOut.addEventListener("click",function(){optW.checked=false;optE.checked=false;renderTpl();});
+  renderTpl();
+
+  var simRange=document.getElementById("simRange"),simDay=document.getElementById("simDay"),
+      simEvents=document.getElementById("simEvents"),simTimer=null;
+  var timeline=[
+    [0,"Welcome","WhatsApp + email sent (simulated)"],
+    [1,"Abandoned enquiry","Reminder +2h, second nudge +24h if unfinished"],
+    [3,"Welcome Day 3","Care guide + consultation invite"],
+    [10,"Delivered","Delivery confirmation + care card"],
+    [13,"Review request","★ review ask, photo invite"],
+    [45,"Repeat purchase","Care check + early access to next release"],
+    [90,"Win-back","Inactive 90d → saved-measurements return offer"]
+  ];
+  function renderSim(day){
+    if(simDay)simDay.textContent="Day "+day;
+    if(!simEvents)return;
+    var due=timeline.filter(function(e){return e[0]<=day;});
+    simEvents.innerHTML=due.length?due.map(function(e){
+      return "<div><b>Day "+e[0]+" · "+e[1]+"</b> — "+e[2]+"</div>";}).join("")
+      :"<div>Move the slider or press simulate.</div>";
+  }
+  if(simRange){simRange.addEventListener("input",function(){renderSim(+simRange.value);});renderSim(0);}
+  var play=document.getElementById("simPlay"),reset=document.getElementById("simReset");
+  if(play)play.addEventListener("click",function(){
+    clearInterval(simTimer);var d=0;simRange.value=0;renderSim(0);
+    simTimer=setInterval(function(){d+=3;if(d>=90){d=90;clearInterval(simTimer);}simRange.value=d;renderSim(d);},reduced?10:180);
+  });
+  if(reset)reset.addEventListener("click",function(){clearInterval(simTimer);simRange.value=0;renderSim(0);});
+
 })();

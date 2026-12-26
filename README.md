@@ -24,7 +24,8 @@ commission card sealed once in madder red.
 5. Atelier — Drape / Cut / Stitch / Bind
 6. Commerce release — Release Nº 01 card, size chips, reserve
    (concept only: sends/charges nothing)
-7. Finale — thread path forms the monogram, commission card + wax seal
+7. Retention automation experiment — dashboard with 5 flows (abandoned enquiry, welcome, review, repeat, win-back), WhatsApp/email templates, consent opt-in/opt-out, 90-day timeline simulator, demo-labelled metrics. No real sending/storage.
+8. Finale — thread path forms the monogram, commission card + wax seal
 
 ## Tech
 Static HTML/CSS/JS, canvas-2D thread (damped scroll lerp, cursor pluck ripple,
