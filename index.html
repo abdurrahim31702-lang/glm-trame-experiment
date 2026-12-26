@@ -6,7 +6,7 @@
 <title>TRAME — The Unbroken Thread</title>
 <meta name="description" content="A fictional couture atelier. One silk thread, pulled by scroll, from first stitch to commission. Experimental concept.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Italianno&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,18 +24,25 @@
 <header class="nav">
   <a class="logo" href="#top">TRAME<sup>®</sup></a>
   <nav aria-label="Primary">
-    <a href="#manifesto">Manifesto</a><a href="#commissions">Commissions</a>
-    <a href="#atelier">Atelier</a><a href="#commission">Commission</a>
+    <a href="#anatomy">Anatomy</a><a href="#manifesto">Manifesto</a><a href="#commissions">Commissions</a>
+    <a href="#release">Release</a><a href="#commission">Commission</a>
   </nav>
   <a class="pill magnetic" href="#commission">Begin a commission ↗</a>
 </header>
 
-<div class="progress" aria-hidden="true"><span id="progressLabel">00 / Thread</span><i><b id="progressBar"></b></i></div>
+<div class="progress" aria-hidden="true"><span id="progressLabel">00 / Thread</span><i><b id="progressBar"></b></i><span id="progressPct">0%</span></div>
+<div class="thread-rail" aria-hidden="true"><b id="threadRailFill"></b><span id="threadRailNeedle"></span></div>
 <div class="side-note" aria-hidden="true">EST. ATELIER — ONE THREAD, NEVER CUT</div>
 
 <main id="top">
   <!-- 01 HERO -->
   <section class="hero panel" data-chapter="01 / Hero">
+    <div class="mega" aria-hidden="true">SILK</div>
+    <div class="script-accent hero-script" aria-hidden="true">the unbroken thread</div>
+    <div class="spec-chip chip-a reveal">38 momme · raw silk</div>
+    <div class="spec-chip chip-b reveal">bias cut · 45°</div>
+    <div class="spec-chip chip-c reveal">hand-rolled hem</div>
+    <div class="spec-chip chip-d reveal">patinated brass closure</div>
     <div class="jacket" aria-hidden="true">
       <div class="jacket-body"></div><div class="jacket-lapel left"></div><div class="jacket-lapel right"></div>
       <div class="jacket-seam"></div><div class="jacket-pocket"></div>
@@ -53,6 +60,56 @@
       <div><b>06</b><span>scenes, no cuts</span></div>
       <div><b>3200K</b><span>sewing-lamp light</span></div>
       <p>Pluck the thread with your cursor ↗</p>
+    </div>
+  </section>
+
+  <!-- 01B PINNED STAGES / EXPLODED JACKET (Mitti-style scroll film) -->
+  <section class="stage-wrap" id="anatomy" data-chapter="02 / Anatomy">
+    <div class="stage-sticky">
+      <div class="mega stage-mega" id="stageMega" aria-hidden="true">ANATOMY</div>
+      <div class="script-accent stage-script" aria-hidden="true">pull it apart, gently</div>
+      <p class="eyebrow stage-eyebrow">Pinned stage — scroll pulls the thread</p>
+
+      <div class="stage-copy" aria-live="polite">
+        <article class="stage-panel is-active" data-stage="0">
+          <span class="stage-no">Stage 01 / 04</span>
+          <h2>Raw silk,<br><em>still breathing.</em></h2>
+          <p>One cloth, uncut. The jacket holds its silhouette before a single seam is opened.</p>
+          <div class="chip-row"><span class="spec-chip inline">38 momme</span><span class="spec-chip inline">undyed warp</span></div>
+        </article>
+        <article class="stage-panel" data-stage="1">
+          <span class="stage-no">Stage 02 / 04</span>
+          <h2>The layers<br><em>separate.</em></h2>
+          <p>Shell, canvas, lapel, lining, closure — the hidden architecture rises apart, each layer still threaded to the next.</p>
+          <div class="chip-row"><span class="spec-chip inline">5 layers</span><span class="spec-chip inline">0 cuts to the thread</span></div>
+        </article>
+        <article class="stage-panel" data-stage="2">
+          <span class="stage-no">Stage 03 / 04</span>
+          <h2>Hold.<br><em>Read the anatomy.</em></h2>
+          <p>Leader lines name what luxury usually hides: structure you can inspect before you ever wear it.</p>
+          <div class="chip-row"><span class="spec-chip inline">hand canvas</span><span class="spec-chip inline">beeswax finish</span></div>
+        </article>
+        <article class="stage-panel" data-stage="3">
+          <span class="stage-no">Stage 04 / 04</span>
+          <h2>It reassembles.<br><em>Ready to release.</em></h2>
+          <p>The thread draws every layer home. Nothing was added. Nothing was lost. The piece is whole again.</p>
+          <div class="chip-row"><span class="spec-chip inline">edition of 12</span><span class="spec-chip inline">concept release</span></div>
+        </article>
+      </div>
+
+      <div class="exploded" id="exploded" aria-hidden="true">
+        <div class="layer layer-shell" style="--i:0"><span class="leader leader-r"><i></i>Outer shell — raw silk</span></div>
+        <div class="layer layer-canvas" style="--i:1"><span class="leader leader-l"><i></i>Hand canvas — structure</span></div>
+        <div class="layer layer-lapel" style="--i:2"><span class="leader leader-r"><i></i>Grosgrain lapel</span></div>
+        <div class="layer layer-lining" style="--i:3"><span class="leader leader-l"><i></i>Silk lining — ivory</span></div>
+        <div class="layer layer-closure" style="--i:4"><span class="leader leader-r"><i></i>Brass closure</span><b class="closure-dot"></b></div>
+        <div class="exploded-seam"></div>
+      </div>
+
+      <div class="stage-dots" aria-hidden="true">
+        <span class="is-active"></span><span></span><span></span><span></span>
+      </div>
+      <div class="stage-meter" aria-hidden="true"><i><b id="stageMeterFill"></b></i><span id="stageMeterLabel">assembled</span></div>
     </div>
   </section>
 
@@ -94,6 +151,43 @@
       <li class="reveal"><span>03</span><h3>Stitch</h3><p>The thread enters and does not leave. Every seam is the same seam, continued.</p></li>
       <li class="reveal"><span>04</span><h3>Bind</h3><p>Edges finished by hand, wax-sealed, signed inside where only the wearer knows.</p></li>
     </ol>
+  </section>
+
+  <!-- 04B COMMERCE RELEASE -->
+  <section class="panel release" id="release" data-chapter="05 / Release">
+    <div class="mega release-mega" aria-hidden="true">Nº 01</div>
+    <div class="script-accent release-script" aria-hidden="true">the first release</div>
+    <p class="eyebrow reveal">Commerce release — concept drop</p>
+    <div class="release-grid">
+      <div class="release-copy">
+        <h2 class="reveal">The Opera Coat,<br><em>released once.</em></h2>
+        <p class="lede reveal">The jacket you just pulled apart and watched reassemble. Twelve pieces, one thread each, sealed when the last stitch lands.</p>
+        <div class="chip-row reveal">
+          <span class="spec-chip inline">edition of 12</span>
+          <span class="spec-chip inline">atelier time · 6–8 weeks</span>
+          <span class="spec-chip inline">concept — not for sale</span>
+        </div>
+        <div class="size-row reveal" role="group" aria-label="Choose a size (concept)">
+          <span>Size</span>
+          <button type="button" class="size-chip" data-size="S">S</button>
+          <button type="button" class="size-chip is-active" data-size="M">M</button>
+          <button type="button" class="size-chip" data-size="L">L</button>
+          <button type="button" class="size-chip" data-size="Made to measure">Made to measure</button>
+        </div>
+      </div>
+      <aside class="release-card reveal" aria-label="Release card (concept)">
+        <span class="release-tag">Release Nº 01</span>
+        <h3>The Opera Coat</h3>
+        <p class="release-price">€4,800 <small>concept price</small></p>
+        <ul>
+          <li>Raw silk shell · hand canvas</li>
+          <li>Grosgrain lapel · brass closure</li>
+          <li>Signed inside, wax-sealed card</li>
+        </ul>
+        <button type="button" class="btn magnetic" id="reserveBtn">Reserve Nº — M</button>
+        <p class="form-note" id="reserveNote">Experimental concept — reserving sends nothing and charges nothing.</p>
+      </aside>
+    </div>
   </section>
 
   <!-- 05 MONOGRAM CTA -->

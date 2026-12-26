@@ -14,11 +14,17 @@ commission card sealed once in madder red.
 - Madder Red `#8E3B2F` — used exactly once (wax seal)
 
 ## Scenes
-1. Hero — abstract raw-silk jacket, tailor's chalk, pluckable thread
-2. Manifesto — inside the weave
-3. Commissions — five cloth panels on a rail (drag/scroll)
-4. Atelier — Drape / Cut / Stitch / Bind
-5. Finale — thread path forms the monogram, commission card + wax seal
+1. Hero — huge SILK mega-type, script accent, floating spec chips,
+   abstract raw-silk jacket, tailor's chalk, pluckable thread
+2. Pinned stages (Mitti-style scroll film) — sticky stage, jacket layers
+   explode apart with leader-line labels, hold, then reassemble;
+   stage copy/dots/meter + thread progress rail track scroll
+3. Manifesto — inside the weave
+4. Commissions — five cloth panels on a rail (drag/scroll)
+5. Atelier — Drape / Cut / Stitch / Bind
+6. Commerce release — Release Nº 01 card, size chips, reserve
+   (concept only: sends/charges nothing)
+7. Finale — thread path forms the monogram, commission card + wax seal
 
 ## Tech
 Static HTML/CSS/JS, canvas-2D thread (damped scroll lerp, cursor pluck ripple,

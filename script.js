@@ -20,8 +20,8 @@
   var bar = document.getElementById("progressBar");
   var label = document.getElementById("progressLabel");
   var lamp = document.querySelector(".lamp");
-  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
-  var lampSpots = [[72, 22], [24, 38], [78, 55], [30, 62], [62, 30]];
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel,.stage-wrap"));
+  var lampSpots = [[72, 22], [50, 30], [24, 38], [78, 55], [30, 62], [62, 30], [62, 30]];
   var chapterIO = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
@@ -72,6 +72,66 @@
     }
     note.textContent = "Knot tied, " + name.split(" ")[0] + " — experimental concept, nothing was sent or stored.";
     form.reset();
+  });
+
+  /* ---- pinned stages: explode -> hold -> reassemble (Mitti-style) ---- */
+  var stageWrap = document.querySelector(".stage-wrap");
+  var stageSticky = document.querySelector(".stage-sticky");
+  var stagePanels = Array.prototype.slice.call(document.querySelectorAll(".stage-panel"));
+  var stageDots = Array.prototype.slice.call(document.querySelectorAll(".stage-dots span"));
+  var stageFill = document.getElementById("stageMeterFill");
+  var stageLabel = document.getElementById("stageMeterLabel");
+  var pct = document.getElementById("progressPct");
+  var railFill = document.getElementById("threadRailFill");
+  var railNeedle = document.getElementById("threadRailNeedle");
+  function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+  function smooth(v) { v = clamp01(v); return v * v * (3 - 2 * v); }
+  function updateStages() {
+    var gp = scrollProgress();
+    if (bar) bar.style.transform = "scaleX(" + gp + ")";
+    if (pct) pct.textContent = Math.round(gp * 100) + "%";
+    if (railFill) railFill.style.transform = "scaleY(" + gp + ")";
+    if (railNeedle) railNeedle.style.top = (gp * 100) + "%";
+    if (!stageWrap || !stageSticky || reduced) return;
+    var r = stageWrap.getBoundingClientRect();
+    var total = stageWrap.offsetHeight - window.innerHeight;
+    var p = total > 0 ? clamp01(-r.top / total) : 0;
+    // explode 0-28%, hold 28-64%, reassemble 64-92%, release glow 92-100%
+    var explode = p < 0.28 ? smooth(p / 0.28)
+      : p < 0.64 ? 1
+      : smooth(1 - (p - 0.64) / 0.28);
+    stageSticky.style.setProperty("--explode", explode.toFixed(3));
+    stageSticky.style.setProperty("--stage-p", p.toFixed(3));
+    var idx = Math.min(3, Math.floor(p * 4));
+    stagePanels.forEach(function (el, i) { el.classList.toggle("is-active", i === idx); });
+    stageDots.forEach(function (el, i) { el.classList.toggle("is-active", i === idx); });
+    if (stageFill) stageFill.style.transform = "scaleX(" + p + ")";
+    if (stageLabel) stageLabel.textContent =
+      p < 0.28 ? "separating" : p < 0.64 ? "holding — read it" : p < 0.92 ? "reassembling" : "released";
+  }
+  var stageTicking = false;
+  window.addEventListener("scroll", function () {
+    if (stageTicking) return; stageTicking = true;
+    requestAnimationFrame(function () { updateStages(); stageTicking = false; });
+  }, { passive: true });
+  window.addEventListener("resize", updateStages);
+  updateStages();
+
+  /* ---- commerce release: size chips + reserve (concept, sends nothing) ---- */
+  var reserveBtn = document.getElementById("reserveBtn");
+  var reserveNote = document.getElementById("reserveNote");
+  var chosenSize = "M";
+  document.querySelectorAll(".size-chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      document.querySelectorAll(".size-chip").forEach(function (c) { c.classList.remove("is-active"); });
+      chip.classList.add("is-active");
+      chosenSize = chip.getAttribute("data-size");
+      if (reserveBtn) reserveBtn.textContent = "Reserve Nº — " + chosenSize;
+    });
+  });
+  if (reserveBtn) reserveBtn.addEventListener("click", function () {
+    if (reserveNote) reserveNote.textContent =
+      "Thread held for size " + chosenSize + " — experimental concept, nothing was reserved, sent or charged.";
   });
 
   /* ---- the thread ---- */
