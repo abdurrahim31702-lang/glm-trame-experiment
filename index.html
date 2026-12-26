@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRAME — The Unbroken Thread</title>
+<meta name="description" content="A fictional couture atelier. One silk thread, pulled by scroll, from first stitch to commission. Experimental concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#manifesto">Skip to manifesto</a>
+<canvas id="thread" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="lamp" aria-hidden="true"></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="stitch-word"><span>T</span><span>R</span><span>A</span><span>M</span><span>E</span></div>
+  <div class="stitch-line"><i></i></div>
+  <p>threading the needle…</p>
+</div>
+
+<header class="nav">
+  <a class="logo" href="#top">TRAME<sup>®</sup></a>
+  <nav aria-label="Primary">
+    <a href="#manifesto">Manifesto</a><a href="#commissions">Commissions</a>
+    <a href="#atelier">Atelier</a><a href="#commission">Commission</a>
+  </nav>
+  <a class="pill magnetic" href="#commission">Begin a commission ↗</a>
+</header>
+
+<div class="progress" aria-hidden="true"><span id="progressLabel">00 / Thread</span><i><b id="progressBar"></b></i></div>
+<div class="side-note" aria-hidden="true">EST. ATELIER — ONE THREAD, NEVER CUT</div>
+
+<main id="top">
+  <!-- 01 HERO -->
+  <section class="hero panel" data-chapter="01 / Hero">
+    <div class="jacket" aria-hidden="true">
+      <div class="jacket-body"></div><div class="jacket-lapel left"></div><div class="jacket-lapel right"></div>
+      <div class="jacket-seam"></div><div class="jacket-pocket"></div>
+      <div class="chalk chalk-a">cut here — bias 45°</div><div class="chalk chalk-b">silk, raw · 38 momme</div>
+    </div>
+    <p class="eyebrow reveal">Couture Atelier — Fictional Concept Nº 01</p>
+    <h1 class="reveal">The unbroken<br><em>thread.</em></h1>
+    <p class="lede reveal">One silk thread is loader, scrollbar, navigation and story. Scroll, and you pull it through the dark — it will not break, and the camera will not cut.</p>
+    <div class="cta reveal">
+      <a class="btn magnetic" href="#commission">Commission a piece</a>
+      <a class="btn ghost magnetic" href="#manifesto">Follow the thread ↓</a>
+    </div>
+    <div class="hero-strip reveal">
+      <div><b>01</b><span>thread, entire site</span></div>
+      <div><b>06</b><span>scenes, no cuts</span></div>
+      <div><b>3200K</b><span>sewing-lamp light</span></div>
+      <p>Pluck the thread with your cursor ↗</p>
+    </div>
+  </section>
+
+  <!-- 02 MANIFESTO / WEAVE -->
+  <section class="panel weave" id="manifesto" data-chapter="02 / Manifesto">
+    <p class="eyebrow reveal">02 — Inside the weave</p>
+    <h2 class="reveal">We do not decorate.<br><em>We bind.</em></h2>
+    <div class="weave-grid reveal" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="cols">
+      <p class="reveal">Dive through the jacket and the cloth becomes architecture — warp and weft at monumental scale, every crossing a decision. TRAME is built the same way: nothing added, everything interlaced.</p>
+      <p class="reveal">Raw silk. Grosgrain. Patinated brass. Beeswax, tailor’s chalk, matte plaster. Four colours only, and the red appears exactly once — when the work is sealed.</p>
+    </div>
+    <blockquote class="reveal">“Luxury is not abundance.<br>It is <em>tension, held.</em>”</blockquote>
+  </section>
+
+  <!-- 03 COMMISSIONS RAIL -->
+  <section class="panel" id="commissions" data-chapter="03 / Commissions">
+    <p class="eyebrow reveal">03 — The rail</p>
+    <h2 class="reveal">Five commissions,<br><em>hanging in lamplight.</em></h2>
+    <div class="rail reveal" role="list">
+      <article class="cloth c1" role="listitem"><span>Nº I</span><h3>The Opera Coat</h3><p>Raw silk, hand-rolled hem, brass closure.</p><em>Concept piece</em></article>
+      <article class="cloth c2" role="listitem"><span>Nº II</span><h3>Veil Dress</h3><p>Single seam, bias cut, chalk-marked train.</p><em>Concept piece</em></article>
+      <article class="cloth c3" role="listitem"><span>Nº III</span><h3>Atelier Suit</h3><p>Grosgrain lapel, beeswax-polished buttons.</p><em>Concept piece</em></article>
+      <article class="cloth c4" role="listitem"><span>Nº IV</span><h3>Thread Gown</h3><p>One continuous stitch, shoulder to floor.</p><em>Concept piece</em></article>
+      <article class="cloth c5" role="listitem"><span>Nº V</span><h3>The Seal Cape</h3><p>Ivory plaster silk, sealed once in madder.</p><em>Concept piece</em></article>
+    </div>
+    <p class="hint reveal">Drag / scroll the rail — panels sway like cloth, never like cards.</p>
+  </section>
+
+  <!-- 04 ATELIER TABLE -->
+  <section class="panel" id="atelier" data-chapter="04 / Atelier">
+    <p class="eyebrow reveal">04 — The table, from above</p>
+    <h2 class="reveal">Drape. Cut.<br><em>Stitch. Bind.</em></h2>
+    <ol class="steps">
+      <li class="reveal"><span>01</span><h3>Drape</h3><p>Cloth meets the body before any line is drawn. Gravity is the first designer.</p></li>
+      <li class="reveal"><span>02</span><h3>Cut</h3><p>Chalk, then shears. One irreversible gesture, rehearsed a hundred times.</p></li>
+      <li class="reveal"><span>03</span><h3>Stitch</h3><p>The thread enters and does not leave. Every seam is the same seam, continued.</p></li>
+      <li class="reveal"><span>04</span><h3>Bind</h3><p>Edges finished by hand, wax-sealed, signed inside where only the wearer knows.</p></li>
+    </ol>
+  </section>
+
+  <!-- 05 MONOGRAM CTA -->
+  <section class="panel finale" id="commission" data-chapter="05 / Commission">
+    <div class="monogram reveal" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none"><path d="M100 18 V182 M38 52 H162 M100 52 C60 90 140 110 100 150 C78 172 52 160 58 138" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 6"/></svg>
+    </div>
+    <p class="eyebrow reveal">05 — Pull back</p>
+    <h2 class="reveal">The thread was<br><em>spelling our name.</em></h2>
+    <p class="lede reveal">Every path you scrolled forms the TRAME monogram. Now it knots around one card — yours.</p>
+
+    <form class="card reveal" id="briefForm" novalidate>
+      <div class="seal" aria-hidden="true">T</div>
+      <h3>Commission card</h3>
+      <label>Your name<input name="name" required autocomplete="name" placeholder="Name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@studio.com"></label>
+      <label>The piece you imagine<textarea name="piece" rows="3" placeholder="A coat for… / a gown that…"></textarea></label>
+      <button class="btn magnetic" type="submit">Tie the knot ↗</button>
+      <p class="form-note" id="formNote">Experimental concept — this form stores nothing and sends nothing.</p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <span>TRAME® — fictional atelier, GLM experiment</span>
+  <span>One thread · Four colours · Red, once</span>
+  <a href="#top">Back to the needle ↑</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
